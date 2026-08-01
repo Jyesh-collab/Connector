@@ -48,7 +48,7 @@ async function startRun(client: Client, suite: string, adversarial = false): Pro
 
 async function main() {
   const server = spawn("npx", ["tsx", "src/index.ts"], {
-    env: { ...process.env, PORT: String(PORT) },
+    env: { ...process.env, PORT: String(PORT), RATE_LIMIT_RPM: "1000" },
     stdio: ["ignore", "pipe", "pipe"],
   });
   server.stderr.on("data", (d) => process.stderr.write(`[server] ${d}`));

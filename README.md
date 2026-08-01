@@ -111,6 +111,10 @@ docker build -t agent-testbench .
 docker run -p 3000:3000 -e ANTHROPIC_API_KEY=sk-ant-... agent-testbench
 ```
 
+The MCP endpoint is rate limited to 120 requests per minute per IP (`RATE_LIMIT_RPM` to change,
+`0` to disable). This matters on a public deployment because the LLM judge spends **your**
+`ANTHROPIC_API_KEY` — the cap bounds what an abusive client can cost you.
+
 Run state is in-memory with a one-hour TTL, keyed by `run_id`. The HTTP layer is stateless (a fresh
 MCP server per request), so a dropped connection never strands a run — the client just calls again
 with the same `run_id`. To scale beyond one instance, replace `src/store.ts` with a Redis or
